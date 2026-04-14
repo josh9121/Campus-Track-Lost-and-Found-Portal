@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Matching Items</title>
+<style>
+body { font-family: Arial; background:#f4f6f9; }
+
+h2 { text-align:center; margin-top:30px; }
+
+table {
+    width:90%;
+    margin:30px auto;
+    border-collapse: collapse;
+    background:white;
+}
+
+th {
+    background:#1f2a36;
+    color:white;
+    padding:12px;
+}
+
+td {
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+.match-score {
+    background:green;
+    color:white;
+    padding:4px 8px;
+    border-radius:8px;
+}
+
+.approve-btn {
+    background:green;
+    color:white;
+    border:none;
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Matched Items Awaiting Approval</h2>
+
+<table>
+<thead>
+<tr>
+<th>Lost Item</th>
+<th>Found Item</th>
+<th>Category</th>
+<th>Location</th>
+<th>Match Score</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="matchTable"></tbody>
+</table>
+
+<script>
+async function loadMatches(){
+    const res = await fetch("/get-matches");
+    const data = await res.json();
+
+    const table = document.getElementById("matchTable");
+
+    data.forEach(match => {
+        table.innerHTML += `
+            <tr>
+                <td>${match.lost.description}</td>
+                <td>${match.found.description}</td>
+                <td>${match.lost.category}</td>
+                <td>${match.lost.location}</td>
+                <td><span class="match-score">${match.score}</span></td>
+                <td>
+                    <button class="approve-btn">
+                        Approve & Return
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+loadMatches();
+</script>
+
+</body>
+</html>

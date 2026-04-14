@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Chat</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f2f2f2;
+}
+
+/* MAIN CHAT BOX */
+.chat-container {
+  width: 50%;
+  margin: 40px auto;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* MESSAGES AREA */
+.messages {
+  height: 350px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+/* MESSAGE STYLE */
+.message {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* LEFT MESSAGE */
+.left {
+  justify-content: flex-start;
+}
+
+.left .bubble {
+  background: #e0e0e0;
+  color: black;
+}
+
+/* RIGHT MESSAGE */
+.right {
+  justify-content: flex-end;
+}
+
+.right .bubble {
+  background: #28a745;
+  color: white;
+}
+
+/* MESSAGE BUBBLE */
+.bubble {
+  padding: 10px 15px;
+  border-radius: 12px;
+  max-width: 60%;
+}
+
+/* INPUT AREA */
+.input-area {
+  display: flex;
+  margin-top: 15px;
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* BUTTONS */
+button {
+  margin-left: 10px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.send-btn {
+  background: #28a745;
+  color: white;
+}
+
+.delete-btn {
+  background: red;
+  color: white;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="chat-container">
+
+  <h3>Chat</h3>
+
+  <!-- MESSAGE BOX -->
+  <div class="messages" id="messages"></div>
+
+  <!-- INPUT -->
+  <div class="input-area">
+    <input type="text" id="msgInput" placeholder="Type your message...">
+    <button class="send-btn" onclick="sendMessage()">Send</button>
+    <button class="delete-btn" onclick="deleteChat()">Delete</button>
+  </div>
+
+</div>
+<script>
+const userId = localStorage.getItem("userId");
+const itemId = localStorage.getItem("itemId");
+const receiverId = localStorage.getItem("receiverId");
+console.log("USER:", userId);
+console.log("ITEM:", itemId);
+console.log("RECEIVER:", receiverId);
+
+async function loadMessages() {
+  try {
+    const res = await fetch(`/chat/${itemId}`);
+    const data = await res.json();
+
+    console.log("CHAT DATA:", data); // DEBUG
+
+    const container = document.getElementById("messages");
+    container.innerHTML = "";
+
+    data.forEach(msg => {
+      const side = msg.senderId === userId ? "right" : "left";
+
+      container.innerHTML += `
+        <div class="message ${side}">
+          <div class="bubble">
+            <div class="username">${msg.senderName}</div>
+            ${msg.message}
+          </div>
+        </div>
+      `;
+    });
+
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+// 🔁 auto refresh
+setInterval(loadMessages, 1000);
+loadMessages();
+async function sendMessage() {
+  const input = document.getElementById("msgInput");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  await fetch("/send-message", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      senderId: userId,
+      receiverId: receiverId,
+      itemId: itemId,
+      message: message
+    })
+  });
+
+  input.value = "";
+
+  loadMessages(); // 🔥 IMPORTANT
+}
+</script>
+</body>
+</html>

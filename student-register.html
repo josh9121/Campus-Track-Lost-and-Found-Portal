@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="student-register-body">
+
+<div class="student-register-container">
+
+    <!-- LEFT SIDE PANEL -->
+    <div class="student-left">
+
+        <h1>Get Started</h1>
+        <p>Already have an account?</p>
+        <a href="student-login.html" class="login-btn">Log in</a>
+
+    </div>
+
+    <!-- RIGHT SIDE FORM -->
+    <div class="student-right">
+
+        <h2>Create account</h2>
+        <!-- <form action="/register" method="POST" id="studentRegisterForm">
+            <input type="hidden" name="role" value="student">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input 
+                type="email" 
+                name="email"
+                placeholder="Enter Campus Email (name@university.edu)"
+                pattern="^[a-zA-Z0-9._%+-]+@university.edu"
+                required>
+            <input type="password" id="password" placeholder="Password" required>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+            <div class="checkbox-area">
+                <input type="checkbox" id="agree" required>
+                <label for="agree">I accept the terms of the agreement.</label>
+            </div>
+
+            <button type="submit" class="signup-btn">Sign up</button> -->
+            <!-- <button type="button" class="signup-btn" onclick="window.location.href='dashboard.html'">Sign Up</button>
+
+        </form> -->
+        <form id="registerForm">
+            <input type="text" name="name" placeholder="Full Name" required>
+
+            <input 
+            type="email" 
+            name="email"
+            placeholder="Enter Campus Email (name@university.edu)"
+            required>
+
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="password" name="confirmPassword" placeholder="Confirm Password" required>
+            <input type="hidden" name="role" value="student">
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+</div>
+
+<!-- <script>
+document.getElementById("studentRegisterForm").onsubmit = async function(e){
+    e.preventDefault();
+
+    if(password.value !== confirmPassword.value){
+        alert("Passwords do not match");
+        return;
+    }
+
+    const res = await fetch("/api/auth/register",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            name:name.value,
+            email:email.value,
+            password:password.value,
+            role:"admin"
+        })
+    });
+
+    const data = await res.json();
+    alert(data.msg);
+}
+</script> -->
+<p id="message"></p>
+
+<script>
+    document.getElementById("registerForm").addEventListener("submit", async function(e){
+        e.preventDefault();
+
+        const formData = new FormData(this);
+        const data = Object.fromEntries(formData.entries());
+
+        const res = await fetch("/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+
+        document.getElementById("message").innerText = result.message;
+    });
+</script>
+
+</body>
+</html>

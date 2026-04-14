@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Chat Monitor</title>
+
+<style>
+body {
+    font-family: Arial;
+    background:#f4f6f9;
+}
+
+h2 {
+    text-align:center;
+    margin-top:20px;
+}
+
+/* CHAT BOX */
+.chat-box {
+    width:80%;
+    margin:30px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* MESSAGE */
+.msg {
+    padding:12px;
+    border-bottom:1px solid #eee;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.msg:hover {
+    background:#f0f4ff;
+}
+
+/* REPORTED MESSAGE */
+.reported {
+    background:#ffe5e5;
+}
+
+/* ACTION PANEL */
+.actions {
+    margin-top:8px;
+    display:none;
+}
+
+button {
+    padding:5px 10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-right:8px;
+}
+
+.delete-btn {
+    background:red;
+    color:white;
+}
+
+.report-btn {
+    background:orange;
+    color:white;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Admin Chat Monitoring</h2>
+
+<div class="chat-box" id="chatBox"></div>
+
+<script>
+
+async function loadChats(){
+    const res = await fetch("/admin/chats");
+    const data = await res.json();
+
+    const box = document.getElementById("chatBox");
+    box.innerHTML = "";
+
+    data.forEach(m => {
+
+        box.innerHTML += `
+            <div class="msg ${m.isReported ? 'reported' : ''}" onclick="toggleActions('${m._id}')">
+
+                <b>${m.senderName}</b> → <b>${m.receiverName}</b>
+                <br>
+                ${m.message}
+                <br>
+
+                ${m.isReported ? "🚨 Reported" : ""}
+
+                <div class="actions" id="actions-${m._id}">
+                    <button class="report-btn" onclick="reportMsg(event, '${m._id}')">
+                        Report
+                    </button>
+
+                    <button class="delete-btn" onclick="deleteMsg(event, '${m._id}')">
+                        Delete
+                    </button>
+                </div>
+
+            </div>
+        `;
+    });
+}
+
+/* TOGGLE ACTION BUTTONS */
+function toggleActions(id){
+    const el = document.getElementById("actions-" + id);
+
+    if(el.style.display === "block"){
+        el.style.display = "none";
+    } else {
+        el.style.display = "block";
+    }
+}
+
+/* REPORT MESSAGE */
+async function reportMsg(event, id){
+    event.stopPropagation(); // prevent toggle
+
+    await fetch("/report-message/" + id, {
+        method: "PUT"
+    });
+
+    alert("Message reported");
+    loadChats();
+}
+
+/* DELETE MESSAGE */
+async function deleteMsg(event, id){
+    event.stopPropagation(); // prevent toggle
+
+    await fetch("/delete-message/" + id, {
+        method: "DELETE"
+    });
+
+    alert("Message deleted");
+    loadChats();
+}
+
+loadChats();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<title>Report Found Item</title>
+</head>
+<body>
+
+<h2>Report Found Item</h2>
+
+<form id="foundForm" enctype="multipart/form-data">
+
+  <select name="category" required>
+    <option value="">Select Category</option>
+    <option>Wallet</option>
+    <option>Phone</option>
+    <option>Laptop</option>
+    <option>Water Bottle</option>
+    <option>Books</option>
+  </select><br><br>
+
+  <textarea name="description" placeholder="Describe the item" required></textarea><br><br>
+
+  <input type="date" name="date" required><br><br>
+
+  <input type="text" name="location" placeholder="Found Location" required><br><br>
+
+  <input type="file" name="image" accept="image/*"><br><br>
+
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+document.getElementById("foundForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const formData = new FormData(this);
+
+  const res = await fetch("/report-found", {
+    method: "POST",
+    body: formData
+  });
+
+  const result = await res.json();
+  alert(result.message);
+  window.location.href = "view-reports.html";
+});
+</script>
+
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Found Item</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #748ffc);
+}
+
+.container {
+    background: #ffffff;
+    width: 450px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #2a5298;
+    box-shadow: 0 0 5px rgba(42,82,152,0.4);
+}
+
+textarea {
+    resize: none;
+    height: 90px;
+}
+
+.file-input {
+    border: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #1e3c72;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #4263eb;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Submit Found Item Details</h2>
+
+    <form id="foundForm" enctype="multipart/form-data">
+
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option>Wallet</option>
+            <option>Phone</option>
+            <option>Laptop</option>
+            <option>Water Bottle</option>
+            <option>Books</option>
+        </select>
+
+        <textarea name="description" placeholder="Description of Found Item" required></textarea>
+
+        <input type="date" name="date" required>
+
+        <input type="text" name="location" placeholder="Where was it found?" required>
+
+        <input type="file" name="image" class="file-input" accept="image/*">
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<script>
+document.getElementById("foundForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    const res = await fetch("/report-found", {
+        method: "POST",
+        body: formData
+    });
+
+    const result = await res.json();
+    alert(result.message);
+
+    if(res.ok){
+        window.location.href = "student-dashboard.html";
+    }
+});
+</script>
+
+</body>
+</html>

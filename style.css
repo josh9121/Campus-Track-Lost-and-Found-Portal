@@ -1,0 +1,428 @@
+body {
+    margin:0;
+    font-family: Arial;
+}
+
+.home {
+    text-align:center;
+    background: linear-gradient(to bottom,#e6f0ff,#b3d1ff);
+    height:100vh;
+}
+
+.logo {
+    font-size:50px;
+    color:#2a5bd7;
+    margin-top:50px;
+}
+
+.card-container {
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:80px;
+}
+
+.card {
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    width:250px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.card a {
+    display:block;
+    margin-top:20px;
+    background:#2a5bd7;
+    color:white;
+    padding:10px;
+    border-radius:8px;
+    text-decoration:none;
+}
+
+/* STUDENT LOGIN (2nd image style) */
+
+/* .student-body {
+    background:#79b7be;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.student-box {
+    display:flex;
+    gap:50px;
+}
+
+.student-form input {
+    display:block;
+    margin:15px 0;
+    border:none;
+    border-bottom:2px solid black;
+    background:transparent;
+}
+
+/* ADMIN LOGIN (3rd image style) */
+
+/* .admin-body {
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.admin-box {
+    background:white;
+    padding:50px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+.admin-box input {
+    display:block;
+    margin:15px 0;
+    padding:8px;
+}  */
+
+/* ADMIN FORGOT PASSWORD STYLE */
+
+/* .forgot-body {
+    margin:0;
+    font-family: Arial;
+    background:#f0f0f0;
+}
+
+.forgot-header {
+    background:#2a5bd7;
+    padding:20px;
+    color:white;
+}
+
+.forgot-container {
+    text-align:center;
+}
+
+.forgot-card {
+    width:350px;
+    background:white;
+    margin:80px auto;
+    padding:30px;
+    border-radius:8px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.icon-circle {
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:#e6f0ff;
+    color:#2a5bd7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:24px;
+    margin:0 auto 15px auto;
+}
+
+.forgot-card input {
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
+
+.forgot-card button {
+    width:95%;
+    padding:10px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.back-link {
+    display:block;
+    margin-top:15px;
+    color:#2a5bd7;
+    text-decoration:none;
+}
+
+/* STUDENT FORGOT PASSWORD DESIGN */
+
+/* .student-forgot-body {
+    margin:0;
+    font-family: Arial;
+    background:#cfd8e6;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.forgot-wrapper {
+    width:900px;
+    height:450px;
+    display:flex;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* LEFT SIDE */
+/* .forgot-left {
+    flex:1;
+    background:linear-gradient(135deg,#6a5acd,#836fff);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    text-align:center;
+}
+
+.left-content h2 {
+    font-size:26px;
+    margin-bottom:15px;
+}
+
+/* RIGHT SIDE */
+/* .forgot-right {
+    flex:1;
+    padding:60px 40px;
+    text-align:center;
+}
+
+.forgot-right h2 {
+    margin-bottom:20px;
+}
+
+.forgot-right input {
+    width:100%;
+    padding:12px;
+    margin:12px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+.forgot-right button {
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    background:#6a5acd;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.forgot-right button:hover {
+    background:#5a4abc;
+}
+
+.back-link {
+    display:block;
+    margin-top:15px;
+    text-decoration:none;
+    color:#6a5acd;
+} */
+
+/* STUDENT REGISTER DESIGN */
+
+.student-register-body {
+    margin:0;
+    font-family: Arial;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(to bottom, #4263eb 50%, #edf2ff 50%);
+}
+
+.student-register-container {
+    width:900px;
+    height:500px;
+    background:white;
+    display:flex;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* LEFT PANEL */
+
+.student-left {
+    flex:1;
+    background:linear-gradient(135deg,#4263eb,#748ffc);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+}
+
+.student-left h1 {
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.login-btn {
+    margin-top:20px;
+    padding:10px 25px;
+    border:2px solid white;
+    border-radius:25px;
+    text-decoration:none;
+    color:white;
+}
+
+.login-btn:hover {
+    background:white;
+    color:#2575fc;
+}
+
+/* RIGHT FORM */
+
+.student-right {
+    flex:1;
+    padding:50px;
+}
+
+.student-right h2 {
+    margin-bottom:20px;
+}
+
+.student-right input {
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+.checkbox-area {
+    font-size:14px;
+    margin:10px 0;
+    align-items: left;
+    text-align: left;
+    justify-content: left;
+}
+
+.signup-btn {
+    width:100%;
+    padding:12px;
+    background:#4263eb;
+    color:white;
+    border:none;
+    border-radius:6px;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+.signup-btn:hover {
+    background:#2575fc;
+}
+
+
+/* ADMIN REGISTER DESIGN */
+
+.admin-register-body {
+    margin:0;
+    font-family: Arial;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(to bottom, #4263eb 50%, #edf2ff 50%);
+}
+
+.admin-register-container {
+    width:900px;
+    height:500px;
+    background:white;
+    display:flex;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* LEFT PANEL */
+
+.admin-left {
+    flex:1;
+    background:linear-gradient(135deg,#4263eb,#748ffc);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+}
+
+.admin-left h1 {
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.login-btn {
+    margin-top:20px;
+    padding:10px 25px;
+    border:2px solid white;
+    border-radius:25px;
+    text-decoration:none;
+    color:white;
+}
+
+.login-btn:hover {
+    background:white;
+    color:#2575fc;
+}
+
+/* RIGHT FORM */
+
+.admin-right {
+    flex:1;
+    padding:50px;
+}
+
+.admin-right h2 {
+    margin-bottom:20px;
+}
+
+.admin-right input {
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+.checkbox-area {
+    font-size:14px;
+    margin:10px 0;
+    align-items: left;
+    text-align: left;
+    justify-content: left;
+}
+
+.signup-btn {
+    width:100%;
+    padding:12px;
+    background:#4263eb;
+    color:white;
+    border:none;
+    border-radius:6px;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+.signup-btn:hover {
+    background:#2575fc;
+}

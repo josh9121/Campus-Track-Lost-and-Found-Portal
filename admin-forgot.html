@@ -1,0 +1,191 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Forgot Password</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="forgot-body">
+
+    <div class="forgot-container">
+
+        <div class="forgot-header">
+            <h3>UIX Libraries</h3> -->
+        <!-- </div>
+
+        <div class="forgot-card">
+
+            <div class="icon-circle">!</div>
+
+            <h2>Forgot Password</h2>
+            <p>Please enter your registered email and new password.</p>
+
+            <form id="forgotForm">
+
+                <input type="email" id="email" placeholder="Enter Email" required>
+                <input type="password" id="newPassword" placeholder="Enter New Password" required>
+
+                <button type="submit">Submit</button>
+            </form>
+
+            <a href="admin-login.html" class="back-link">Back to Login</a>
+
+        </div>
+
+    </div>
+
+<script>
+document.getElementById("forgotForm").onsubmit = async function(e){
+    e.preventDefault();
+
+    const res = await fetch("/api/auth/admin-forgot",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            email:email.value,
+            newPassword:newPassword.value
+        })
+    });
+
+    const data = await res.json();
+    alert(data.msg);
+}
+</script>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Reset Password</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#b7c4d6; /* campus soft blue background */
+}
+
+.container{
+    width:850px;
+    height:450px;
+    background:#fff;
+    border-radius:20px;
+    display:flex;
+    overflow:hidden;
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Left Gradient Panel */
+.left{
+    width:50%;
+    background:linear-gradient(135deg,#4263eb,#748ffc);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+}
+
+.left h1{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.left p{
+    font-size:15px;
+    opacity:0.9;
+}
+
+/* Right Form Panel */
+.right{
+    width:50%;
+    padding:60px 50px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.right h2{
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:18px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:linear-gradient(135deg,#4263eb,#748ffc);
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:15px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+.back{
+    margin-top:15px;
+    text-align:center;
+}
+
+.back a{
+    text-decoration:none;
+    color:#4263eb;
+    font-weight:500;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <div>
+            <h1>Forgot Your Password?</h1>
+            <p>Reset your admin account password easily and securely.</p>
+        </div>
+    </div>
+
+    <div class="right">
+        <h2>Reset Password</h2>
+        <form>
+            <input type="email" placeholder="Enter Admin Email" required>
+            <input type="password" placeholder="Enter New Password" required>
+            <button type="submit">Reset Password</button>
+        </form>
+
+        <div class="back">
+            <a href="admin-login.html">Back to Login</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

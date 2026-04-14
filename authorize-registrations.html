@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Authorize Students</title>
+<style>
+body { font-family: Arial; background:#f4f6f9; }
+
+h2 { text-align:center; margin-top:30px; }
+
+table {
+    width:80%;
+    margin:30px auto;
+    border-collapse: collapse;
+    background:white;
+}
+
+th {
+    background:#1f2a36;
+    color:white;
+    padding:12px;
+}
+
+td {
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+button {
+    background:green;
+    color:white;
+    border:none;
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- <h2>Pending Student Approvals</h2>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="studentTable"></tbody>
+</table>
+
+<script>
+async function loadStudents(){
+    const res = await fetch("/pending-users");
+    const data = await res.json();
+
+    const table = document.getElementById("studentTable");
+
+    data.forEach(user => {
+        table.innerHTML += `
+            <tr>
+                <td>${user.name}</td>
+                <td>${user.email}</td>
+                <td>
+                    <button onclick="approve('${user._id}')">
+                        Approve
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+async function approve(id){
+    await fetch(`/approve/${id}`, { method:"PUT" });
+    alert("Student Approved");
+    location.reload();
+}
+
+loadStudents();
+</script> -->
+
+<h2>Pending User Approvals</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="userTable"></tbody>
+</table>
+
+<script>
+const token = localStorage.getItem("token");
+
+if (!token) {
+    alert("Please login first");
+    window.location.href = "admin-login.html";
+}
+
+// Fetch pending users
+fetch("/pending-users", {
+    headers: {
+        "Authorization": token
+    }
+})
+.then(res => res.json())
+.then(data => {
+    const table = document.getElementById("userTable");
+
+    data.forEach(user => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${user.name}</td>
+            <td>${user.email}</td>
+            <td>${user.role}</td>
+            <td><button onclick="approveUser('${user._id}')">Approve</button></td>
+        `;
+
+        table.appendChild(row);
+    });
+});
+
+// Approve function
+function approveUser(id) {
+    fetch(`/approve/${id}`, {
+        method: "PUT",
+        headers: {
+            "Authorization": token
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        location.reload();
+    });
+}
+</script>
+
+</body>
+</html>

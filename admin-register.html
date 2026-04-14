@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-register-body">
+
+<div class="admin-register-container">
+
+    <!-- LEFT SIDE PANEL -->
+    <div class="admin-left">
+
+        <h1>Get Started</h1>
+        <p>Already have an account?</p>
+        <a href="admin-login.html" class="login-btn">Log in</a>
+
+    </div>
+
+    <!-- RIGHT SIDE FORM -->
+    <div class="admin-right">
+
+        <h2>Create account</h2>
+        <!-- <form action="/register" method="POST" id="adminRegisterForm">
+            <input type="hidden" name="role" value="admin">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Admin Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+            <div class="checkbox-area">
+                <input type="checkbox" id="agree" required>
+                <label for="agree">I accept the terms of the agreement.</label>
+            </div>
+            <button type="button" class="signup-btn" onclick="window.location.href='admin-dashboard.html'">Sign Up</button>
+            <!-- <form action="/register" method="POST"> -->
+
+            <!-- <button type="submit" class="signup-btn">Sign up</button> -->
+
+        <!-- </form> -->
+        <form id="registerForm">
+            <input type="text" name="name" placeholder="enter your name" required>
+            <input type="email" name="email" placeholder="enter your mail" required>
+            <input type="password" name="password" placeholder="enter password" required>
+            <input type="password" name="confirmPassword" placeholder="re-enter your password" required>
+            <input type="hidden" name="role" value="admin">
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+
+    const res = await fetch("/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+    alert(result.message);
+
+    if (res.ok && result.role === "admin") {
+        localStorage.setItem("token", result.token);
+        window.location.href = "admin-dashboard.html";
+    }
+});
+</script>
+
+</body>
+</html>
